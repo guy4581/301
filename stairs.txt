@@ -1,0 +1,34 @@
+-- Version: Lua 5.3.5
+DO(1,OFF)
+DO(2,OFF)
+MovL(InitialPose)
+local b = 30
+local c = 30
+local o = 15
+
+
+Sync()
+
+for a=0,2,1
+do
+  for i=1,3-a,1
+  do
+  MovL(P2)
+  MovL(P1)
+  Wait(1000)
+  DO(1,ON)
+  DO(2,OFF)
+  Wait(1000)
+  MovL(P2)
+  MovL(RelPoint(P4,{(i * b)+(a*c),0,0,0}))
+  RelMovL({0,0,-170+(a*c),0})
+  Wait(1000)
+  DO(1,OFF)
+  DO(2,ON)
+  Wait(1000)
+  DO(2,OFF)
+  MovL(RelPoint(P4,{(i * b)+(a*c),0,0,0}))
+  MovL(InitialPose)
+  end
+  
+end

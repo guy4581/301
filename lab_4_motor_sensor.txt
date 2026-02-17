@@ -1,0 +1,85 @@
+-- Version: Lua 5.3.5
+MovL(InitialPose)
+DO(1,OFF)
+DO(2,OFF)
+a = 0
+b = 0
+
+while(true)
+do
+Sync()
+Wait(3000)
+if (DI(8) == ON)
+then
+	MovL(P6)
+    MovL(P5)
+    MovL(P4)
+    Wait(1000)
+    
+    DO(2,ON)
+    DO(1,OFF)
+  
+    Wait(1000)
+    MovL(P5)
+    MovL(P6)
+    MovL(P9)
+    MovL(P8)
+    Wait(1000)
+    
+    DO(1,ON)
+    DO(2,OFF)
+    
+    Wait(1000)
+    DO(1,OFF)
+    DO(2,OFF)
+    if(a < 3)
+    then
+      Sync()
+      while (DI(8) == OFF)
+      do
+      DO(9,ON)
+      Wait(470)
+      DO(9,OFF)
+      break
+      end
+      DO(9,OFF)
+      a = a + 1
+      
+    else
+      a = 0
+    end
+    
+else	
+	MovL(P3)
+    MovL(P2)
+    MovL(P1)
+    Wait(1000)
+    
+    DO(2,ON)
+    DO(1,OFF)
+    
+    Wait(1000)
+    MovL(P2)
+    MovL(P3)
+    MovL(P6)
+    MovL(P5)
+    Wait(1000)
+    
+    DO(1,ON)
+    DO(2,OFF)
+    Wait(1000)
+    
+    DO(1,OFF)
+    DO(1,OFF)
+    if(b < 3)
+    then
+    DO(9 , ON)
+    Wait(470)
+    DO(9,OFF)
+    else
+    b = 0
+    end
+    
+end
+  MovL(InitialPose)
+end
